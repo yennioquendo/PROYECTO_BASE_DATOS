@@ -3,7 +3,7 @@
 -- PROYECTO CELUSOFT - ARCHIVO 03_consultas.sql
 -- ============================================================================
 
--- C-01 (Básica - filtro): "¿Cuántos micrófonos tengo disponibles ahorita en la tienda y cuáles son?"
+-- C-01 : "¿Cuántos micrófonos tengo disponibles ahorita en la tienda y cuáles son?"
 SELECT
     productoid,
     nombre,
@@ -15,7 +15,7 @@ WHERE (nombre ILIKE '%micrófono%' OR nombre ILIKE '%microfono%')
   AND stock > 0
 ORDER BY stock DESC;
 
--- C-02 (Básica - filtro y orden): "¿Qué celulares tenemos ahorita que cuesten 3.000 bolivianos o más, ordenados del más caro al más barato?"
+-- C-02 : "¿Qué celulares tenemos ahorita que cuesten 3.000 bolivianos o más, ordenados del más caro al más barato?"
 SELECT
     productoid,
     nombre,
@@ -66,12 +66,15 @@ SELECT
     i.imei,
     df.preciounitario
 FROM detalle_factura df
-INNER JOIN factura f ON df.facturaid = f.facturaid
-INNER JOIN productos pr ON df.productoid = pr.productoid
-INNER JOIN imei i ON df.imeiid = i.imeiid
+INNER JOIN factura f 
+    ON df.facturaid = f.facturaid
+INNER JOIN productos pr 
+    ON df.productoid = pr.productoid
+INNER JOIN imei i 
+    ON df.imeiid = i.imeiid
 ORDER BY f.facturaid ASC;
 
--- C-06 (LEFT JOIN ... IS NULL): "¿Qué productos que tenemos registrados en la tienda que nunca se vendieron ni una sola vez?"
+-- C-06 : "¿Qué productos que tenemos registrados en la tienda que nunca se vendieron ni una sola vez?"
 SELECT
     pr.productoid,
     c.nombre AS categoria,
@@ -80,12 +83,14 @@ SELECT
     pr.precio_venta,
     pr.stock
 FROM productos pr
-INNER JOIN categorias c ON pr.categoriaid = c.categoriaid
-LEFT JOIN detalle_factura df ON pr.productoid = df.productoid
+INNER JOIN categorias c 
+    ON pr.categoriaid = c.categoriaid
+LEFT JOIN detalle_factura df 
+    ON pr.productoid = df.productoid
 WHERE df.detalle_facturaid IS NULL
 ORDER BY c.nombre, pr.nombre;
 
--- C-07 (JOIN + agregación): "¿Cuántos celulares se vendieron en total en octubre?"
+-- C-07 : "¿Cuántos celulares se vendieron en total en octubre?"
 SELECT
     COALESCE(SUM(df.cantidad), 0) AS celulares_vendidos_octubre
 FROM detalle_factura df
@@ -121,7 +126,7 @@ GROUP BY pr.productoid, pr.nombre, pr.marca
 HAVING SUM(df.cantidad) >= 2
 ORDER BY unidades_vendidas DESC;
 
--- C-10 (GROUP BY + HAVING): "¿Qué productos nos dejaron más de 100 bolivianos de ganancia en octubre?"
+-- C-10 (GROUP BY y HAVING): "¿Qué productos nos dejaron más de 100 bolivianos de ganancia en octubre?"
 SELECT
     pr.productoid,
     pr.nombre,
