@@ -142,7 +142,7 @@ ORDER BY ganancia_octubre DESC;
 -- C-11 :
 -- "¿Cuánto se ganó cada mes y cuál fue el mes en que más ganamos?"
 SELECT
-    UPPER(BTRIM(TO_CHAR(DATE_TRUNC('month', f.fechahora), 'Month YYYY'))) AS mes,
+    UPPER(TRIM(TO_CHAR(DATE_TRUNC('month', f.fechahora), 'Month YYYY'))) AS mes,
     SUM(df.subtotal - (pr.precio_compra * df.cantidad)) AS ganancia_mensual,
     CASE
         WHEN SUM(df.subtotal - (pr.precio_compra * df.cantidad)) = (
